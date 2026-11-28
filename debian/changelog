@@ -1,3 +1,11 @@
+uwcc (0.6.1-1~ppa1) resolute; urgency=medium
+
+  * Add About / capabilities buttons to create and browse GitHub issues.
+  * Add a PayPal donation button and a friendly project support message.
+  * Open all three links in the system's default browser.
+
+ -- Oliver Schwaneberg <oliver.schwaneberg@gmail.com>  Sat, 28 Nov 2026 11:40:00 +0100
+
 uwcc (0.6.0-1~ppa1) resolute; urgency=medium
 
   * Add persistent provider-specific cloud API keys with masked input and reveal.

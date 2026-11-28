@@ -1539,12 +1539,19 @@ class MainWindow(W.QMainWindow):
             self.open_video(path=urls[0].toLocalFile())
 
     def about(self):
-        dialog = W.QMessageBox(self)
+        dialog = W.QDialog(self)
         dialog.setWindowTitle("About UWCC")
-        dialog.setIconPixmap(self.windowIcon().pixmap(80, 80))
-        dialog.setTextFormat(C.Qt.TextFormat.RichText)
-        dialog.setTextInteractionFlags(C.Qt.TextInteractionFlag.TextBrowserInteraction)
-        dialog.setText(f"<p>UWCC {__version__} · GPL-3.0-or-later</p>"
+        layout = W.QVBoxLayout(dialog)
+        header = W.QHBoxLayout()
+        icon = W.QLabel()
+        icon.setPixmap(self.windowIcon().pixmap(80, 80))
+        header.addWidget(icon, alignment=C.Qt.AlignmentFlag.AlignTop)
+        text = W.QLabel()
+        text.setTextFormat(C.Qt.TextFormat.RichText)
+        text.setTextInteractionFlags(C.Qt.TextInteractionFlag.TextBrowserInteraction)
+        text.setOpenExternalLinks(True)
+        text.setWordWrap(True)
+        text.setText(f"<p>UWCC {__version__} · GPL-3.0-or-later</p>"
             "<p>Maintainer: Oliver Schwaneberg<br>"
             "Heavily developed using AI assistance from OpenAI Codex.</p>"
             '<p>GitHub: <a href="https://github.com/Schwaneberg/UnderwaterColorCorrection">'
@@ -1557,7 +1564,29 @@ class MainWindow(W.QMainWindow):
             "CPU color processing; optional NVIDIA video encode/decode;<br>"
             "SDR preview for HDR media; no certified HDR monitor path.<br>"
             "See docs/implementation-status.md for specification coverage.</p>")
-        dialog.setStandardButtons(W.QMessageBox.StandardButton.Ok)
+        header.addWidget(text)
+        layout.addLayout(header)
+        actions = W.QHBoxLayout()
+        for label, url in (
+            ("Open a new issue", "https://github.com/Schwaneberg/UnderwaterColorCorrection/issues/new"),
+            ("View open issues", "https://github.com/Schwaneberg/UnderwaterColorCorrection/issues?q=is%3Aissue%20is%3Aopen"),
+        ):
+            button = W.QPushButton(label)
+            button.setAutoDefault(False)
+            button.clicked.connect(lambda checked=False, url=url: G.QDesktopServices.openUrl(C.QUrl(url)))
+            actions.addWidget(button)
+        layout.addLayout(actions)
+        support = W.QLabel("Enjoying UWCC? Your donation helps support the project. "
+                           "Every contribution is appreciated — thank you!")
+        support.setWordWrap(True)
+        layout.addWidget(support)
+        donate = W.QPushButton("Donate via PayPal")
+        donate.setAutoDefault(False)
+        donate.clicked.connect(lambda: G.QDesktopServices.openUrl(C.QUrl("https://paypal.me/OSchwaneberg")))
+        layout.addWidget(donate)
+        buttons = W.QDialogButtonBox(W.QDialogButtonBox.StandardButton.Ok)
+        buttons.accepted.connect(dialog.accept)
+        layout.addWidget(buttons)
         dialog.exec()
 
     def closeEvent(self, event):

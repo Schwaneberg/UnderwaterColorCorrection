@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.1 — 2026-11-28
+
+### Added
+
+- Open a new GitHub issue or view all open issues directly from
+  **About / capabilities**.
+- Support the project with a **Donate via PayPal** button and a friendly
+  invitation to contribute, linking to paypal.me/OSchwaneberg.
+- All three buttons open in the system's default browser and keep the
+  About window open.
+
+### Validation
+
+- Local GUI and packaging checks: 22 tests passed, 10 Windows-only tests skipped.
+- Verified application, Python package, Debian, and MSIX release versions.
+
 ## 0.6.0 — 2026-11-13
 
 ### Added

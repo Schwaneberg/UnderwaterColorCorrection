@@ -1,0 +1,5 @@
+What's new in v0.6.1:
+- Report a bug or suggest an improvement with "Open a new issue" in About / capabilities.
+- Browse all open GitHub issues directly from the same window.
+- Enjoying UWCC? Use the new "Donate via PayPal" button to support the project. Every contribution is appreciated — thank you!
+- All three buttons open in your default browser and keep the About window open.
